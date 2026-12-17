@@ -1,0 +1,12 @@
+{
+  "method": "ecowatt-mobilenetv2-appliances-v1",
+  "classes": [
+    "fan",
+    "fridge",
+    "other",
+    "tv",
+    "washer"
+  ],
+  "threshold": 0.6,
+  "margin": 0.2
+}

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoWatt AI — Quản trị hệ thống</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --info: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .hidden { display: none !important; }
+    button, input, select {
+      font: inherit;
+      color: inherit;
+    }
+    input, select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .btn {
+      background: var(--accent);
+      color: #06281e;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    .btn-sm { padding: 5px 10px; font-size: 13px; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .btn-warn:hover { background: var(--warn); color: #0f172a; }
+
+    /* Login */
+    #login-view {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .login-card h1 { margin: 0 0 6px; font-size: 22px; }
+    .login-card p { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+    .field { margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--muted); }
+    .error-box {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    /* App Shell */
+    #app-view { display: flex; min-height: 100vh; }
+    aside {
+      width: 240px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .brand-badge {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--accent); color: #06281e;
+      display: grid; place-items: center; font-weight: 800;
+    }
+    .brand-title { font-weight: 700; font-size: 15px; }
+    .brand-sub { font-size: 12px; color: var(--muted); }
+    .nav-item {
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: rgba(16, 185, 129, 0.16); color: var(--accent); font-weight: 600; }
+    .aside-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    main {
+      flex: 1;
+      padding: 24px 28px;
+      overflow-x: auto;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .header-bar h2 { margin: 0; font-size: 20px; }
+
+    /* Cards & Tables */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .kpi-label { font-size: 13px; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-ok { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .badge-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+    .badge-warn { background: rgba(245, 158, 11, 0.16); color: #fcd34d; }
+    .badge-info { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .badge-muted { background: var(--surface-2); color: var(--muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      z-index: 999;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; }
+    @media (max-width: 780px) {
+      #app-view { flex-direction: column; }
+      aside { width: 100%; border-right: none; border-bottom: 1px solid var(--border); flex-direction: row; flex-wrap: wrap; }
+      .brand { width: 100%; }
+      .aside-footer { width: 100%; margin-top: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login-view">
+    <form class="login-card" id="login-form">
+      <h1>EcoWatt AI Admin</h1>
+      <p>Đăng nhập bằng tài khoản quản trị viên để giám sát và cấu hình hệ thống.</p>
+      <div id="login-error" class="error-box hidden"></div>
+      <div class="field">
+        <label for="login-email">Email</label>
+        <input id="login-email" type="email" required placeholder="admin@ecowatt.vn" />
+      </div>
+      <div class="field">
+        <label for="login-password">Mật khẩu</label>
+        <input id="login-password" type="password" required minlength="8" placeholder="••••••••" />
+      </div>
+      <button class="btn" style="width:100%; margin-top:6px" type="submit">Đăng nhập</button>
+    </form>
+  </section>
+
+  <!-- APP -->
+  <div id="app-view" class="hidden">
+    <aside>
+      <div class="brand">
+        <div class="brand-badge">⚡</div>
+        <div>
+          <div class="brand-title">EcoWatt AI</div>
+          <div class="brand-sub">Web Admin</div>
+        </div>
+      </div>
+      <button class="nav-item active" data-tab="overview">Tổng quan</button>
+      <button class="nav-item" data-tab="accounts">Tài khoản</button>
+      <button class="nav-item" data-tab="sessions">Phiên đăng nhập</button>
+      <button class="nav-item" data-tab="tariffs">Biểu giá điện</button>
+      <button class="nav-item" data-tab="devices">Thiết bị</button>
+      <button class="nav-item" data-tab="bills">Hóa đơn</button>
+      <button class="nav-item" data-tab="ai">AI & Khuyến nghị</button>
+      <button class="nav-item" data-tab="audit">Nhật ký Admin</button>
+      <div class="aside-footer">
+        <div id="admin-identity" style="margin-bottom:8px;"></div>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" style="width:100%">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="header-bar">
+        <h2 id="page-title">Tổng quan hệ thống</h2>
+        <button class="btn btn-ghost btn-sm" id="refresh-btn">Làm mới</button>
+      </div>
+      <div id="tab-content"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const API = "/api/v1";
+    let token = localStorage.getItem("ecowatt_admin_token") || "";
+    let currentTab = "overview";
+    let currentAdmin = null;
+
+    const $ = (sel) => document.querySelector(sel);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const fmtNum = (n) => n == null ? "—" : Number(n).toLocaleString("vi-VN");
+
+    function showToast(msg) {
+      const el = $("#toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    async function api(path, opts = {}) {
+      const headers = { ...(opts.headers || {}) };
+      if (token) headers["Authorization"] = "Bearer " + token;
+      if (opts.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+      const res = await fetch(API + path, { ...opts, headers });
+      if (res.status === 401) {
+        signOutLocal();
+        throw new Error("Phiên đăng nhập đã hết hạn.");
+      }
+      if (res.status === 204) return null;
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.detail || `Lỗi HTTP ${res.status}`);
+      return data;
+    }
+
+    function signOutLocal() {
+      token = "";
+      currentAdmin = null;
+      localStorage.removeItem("ecowatt_admin_token");
+      $("#app-view").classList.add("hidden");
+      $("#login-view").classList.remove("hidden");
+    }
+
+    $("#login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = $("#login-error");
+      errBox.classList.add("hidden");
+      try {
+        const email = $("#login-email").value.trim();
+        const password = $("#login-password").value;
+        const loginRes = await fetch(API + "/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password }),
+        });
+        const loginData = await loginRes.json().catch(() => ({}));
+        if (!loginRes.ok) throw new Error(loginData.detail || "Đăng nhập thất bại.");
+        token = loginData.access_token;
+        // Verify admin role
+        await api("/admin/overview");
+        currentAdmin = loginData.user;
+        localStorage.setItem("ecowatt_admin_token", token);
+        enterApp();
+      } catch (err) {
+        token = "";
+        errBox.textContent = err.message;
+        errBox.classList.remove("hidden");
+      }
+    });
+
+    $("#logout-btn").addEventListener("click", async () => {
+      try { await api("/auth/logout", { method: "POST" }); } catch {}
+      signOutLocal();
+    });
+
+    $("#refresh-btn").addEventListener("click", () => loadTab(currentTab));
+
+    document.querySelectorAll(".nav-item").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadTab(btn.dataset.tab);
+      });
+    });
+
+    function enterApp() {
+      $("#login-view").classList.add("hidden");
+      $("#app-view").classList.remove("hidden");
+      $("#admin-identity").textContent = currentAdmin ? `${currentAdmin.name} (${currentAdmin.email})` : "Quản trị viên";
+      loadTab(currentTab);
+    }
+
+    const TAB_TITLES = {
+      overview: "Tổng quan hệ thống",
+      accounts: "Quản lý tài khoản",
+      sessions: "Phiên đăng nhập đang hoạt động",
+      tariffs: "Cấu hình biểu giá điện",
+      devices: "Giám sát thiết bị",
+      bills: "Theo dõi hóa đơn điện",
+      ai: "Mô hình AI & Khuyến nghị",
+      audit: "Nhật ký thao tác Admin",
+    };
+
+    async function loadTab(tab) {
+      currentTab = tab;
+      $("#page-title").textContent = TAB_TITLES[tab] || tab;
+      const root = $("#tab-content");
+      root.innerHTML = `<div class="card">Đang tải dữ liệu...</div>`;
+      try {
+        if (tab === "overview") await renderOverview(root);
+        else if (tab === "accounts") await renderAccounts(root);
+        else if (tab === "sessions") await renderSessions(root);
+        else if (tab === "tariffs") await renderTariffs(root);
+        else if (tab === "devices") await renderDevices(root);
+        else if (tab === "bills") await renderBills(root);
+        else if (tab === "ai") await renderAI(root);
+        else if (tab === "audit") await renderAudit(root);
+      } catch (err) {
+        root.innerHTML = `<div class="error-box">${esc(err.message)}</div>`;
+      }
+    }
+
+    async function renderOverview(root) {
+      const d = await api("/admin/overview");
+      root.innerHTML = `
+        <div class="kpi-grid">
+          <div class="card"><div class="kpi-label">Tài khoản</div><div class="kpi-val">${fmtNum(d.accounts_total)}</div><div class="kpi-sub">${fmtNum(d.accounts_active)} hoạt động · ${fmtNum(d.accounts_admin)} admin</div></div>
+          <div class="card"><div class="kpi-label">Phiên đang mở</div><div class="kpi-val">${fmtNum(d.active_sessions)}</div><div class="kpi-sub">JWT còn hiệu lực</div></div>
+          <div class="card"><div class="kpi-label">Thiết bị</div><div class="kpi-val">${fmtNum(d.devices_active)}</div><div class="kpi-sub">${fmtNum(d.devices_archived)} đã lưu trữ</div></div>
+          <div class="card"><div class="kpi-label">Nhật ký sử dụng</div><div class="kpi-val">${fmtNum(d.usage_logs_total)}</div><div class="kpi-sub">Tổng ${fmtNum(d.total_recorded_kwh)} kWh</div></div>
+          <div class="card"><div class="kpi-label">Hóa đơn</div><div class="kpi-val">${fmtNum(d.bills_total)}</div><div class="kpi-sub">${fmtNum(d.bills_overdue)} quá hạn chưa trả</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0">Trạng thái hạ tầng & ML Assets</h3>
+            <table>
+              <tr><td>Database</td><td><span class="badge ${d.db_ok ? 'badge-ok' : 'badge-danger'}">${d.db_ok ? 'Kết nối tốt' : 'Lỗi'}</span></td></tr>
+              ${d.ml_assets.map(m => `
+                <tr>
+                  <td class="mono">${esc(m.name)}</td>
+                  <td><span class="badge ${m.present ? 'badge-ok' : 'badge-danger'}">${m.present ? (m.size_kb + ' KB') : 'Thiếu file'}</span></td>
+                </tr>
+              `).join("")}
+            </table>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Biểu giá điện đang áp dụng</h3>
+            <p style="color:var(--muted); margin-top:0">Quyết định: <strong>${esc(d.tariff_decision)}</strong> · Hiệu lực từ <strong>${esc(d.tariff_effective_from)}</strong></p>
+            <p style="color:var(--muted)">Nguồn cấu hình: <span class="badge ${d.tariff_source === 'database' ? 'badge-info' : 'badge-muted'}">${d.tariff_source === 'database' ? 'Cơ sở dữ liệu (Admin)' : 'Mặc định trong code'}</span></p>
+          </div>
+        </div>
+      `;
+    }
+
+    async function renderAccounts(root) {
+      root.innerHTML = `
+        <div class="toolbar">
+          <input id="acc-q" placeholder="Tìm email hoặc tên..." style="min-width:220px" />
+          <select id="acc-region">
+            <option value="">Tất cả vùng</option>
+            <option value="north">Miền Bắc (north)</option>
+            <option value="central">Miền Trung (central)</option>
+            <option value="south">Miền Nam (south)</option>
+          </select>
+          <select id="acc-role">
+            <option value="">Tất cả quyền</option>
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+          <button class="btn btn-sm" id="acc-search">Lọc</button>
+        </div>
+        <div class="card" style="overflow-x:auto"><div id="acc-table">Đang tải...</div></div>
+      `;
+      const fetchAccounts = async () => {
+        const params = new URLSearchParams();
+        const q = $("#acc-q").value.trim();
+        const region = $("#acc-region").value;
+        const role = $("#acc-role").value;
+        if (q) params.set("q", q);
+        if (region) params.set("region", region);
+        if (role) params.set("role", role);
+        const rows = await api("/admin/accounts?" + params.toString());
+        $("#acc-table").innerHTML = `
+          <table>
+            <thead><tr><th>Email / Tên</th><th>Vùng</th><th>Quyền</th><th>Trạng thái</th><th>Thiết bị / Hóa đơn / Phiên</th><th>Thao tác</th></tr></thead>
+            <tbody>
+              ${rows.map(r => `
+                <tr>
+                  <td><strong>${esc(r.email)}</strong><div style="color:var(--muted);font-size:12px">${esc(r.name)}</div></td>
+                  <td>${esc(r.region || "—")}</td>
+                  <td><span class="badge ${r.role === 'admin' ? 'badge-info' : 'badge-muted'}">${esc(r.role)}</span></td>
+                  <td><span class="badge ${r.is_active ? 'badge-ok' : 'badge-danger'}">${r.is_active ? 'Hoạt động' : 'Đã khóa'}</span></td>
+                  <td>${r.device_count} TB · ${r.bill_count} HĐ · ${r.active_session_count} phiên</td>
+                  <td style="display:flex;gap:6px;flex-wrap:wrap">
+                    <button class="btn btn-ghost btn-sm" onclick="toggleRole('${r.id}','${r.role}')">${r.role === 'admin' ? 'Hạ User' : 'Lên Admin'}</button>
+                    <button class="btn ${r.is_active ? 'btn-warn' : 'btn-sm'} btn-sm" onclick="toggleActive('${r.id}',${!r.is_active})">${r.is_active ? 'Khóa' : 'Mở khóa'}</button>
+                    <button class="btn btn-danger btn-sm" onclick="revokeUserSessions('${r.id}')">Đăng xuất</button>
+                  </td>
+                </tr>
+              `).join("") || `<tr><td colspan="6" style="color:var(--muted)">Không có tài khoản phù hợp.</td></tr>`}
+            </tbody>
+          </table>
+        `;
+      };
+      $("#acc-search").addEventListener("click", fetchAccounts);
+      await fetchAccounts();
+      window._reloadAccounts = fetchAccounts;
+    }
+
+    window.toggleRole = async (id, role) => {
+      try {
+        const next = role === "admin" ? "user" : "admin";
+        await api(`/admin/accounts/${id}`, { method: "PATCH", body: JSON.stringify({ role: next }) });
+        showToast(`Đã đổi quyền thành ${next}`);
+        window._reloadAccounts();
+      } catch (e) { showToast(e.message); }
+    };
+    window.toggleActive = async (id, is_active) => {
+      try {
+        await api(`/admin/accounts/${id}`, { method: "PATCH", body: JSON.stringify({ is_active }) });
+        showToast(is_active ? "Đã mở khóa tài khoản" : "Đã khóa tài khoản");
+        window._reloadAccounts();
+      } catch (e) { showToast(e.message); }
+    };
+    window.revokeUserSessions = async (id) => {
+      try {
+        const res = await api(`/admin/accounts/${id}/revoke-sessions`, { method: "POST" });
+        showToast(`Đã thu hồi ${res.revoked} phiên đăng nhập`);
+        window._reloadAccounts();
+      } catch (e) { showToast(e.message); }
+    };
+
+    async function renderSessions(root) {
+      const rows = await api("/admin/sessions");
+      root.innerHTML = `
+        <div class="card" style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Session ID</th><th>Tài khoản</th><th>Quyền</th><th>Hết hạn (UTC)</th><th>Thao tác</th></tr></thead>
+            <tbody>
+              ${rows.map(s => `
+                <tr>
+                  <td class="mono">${esc(s.id.slice(0, 8))}…</td>
+                  <td><strong>${esc(s.email)}</strong> <span style="color:var(--muted)">(${esc(s.name)})</span></td>
+                  <td><span class="badge ${s.role === 'admin' ? 'badge-info' : 'badge-muted'}">${esc(s.role)}</span></td>
+                  <td class="mono">${esc(s.expires_at)}</td>
+                  <td><button class="btn btn-danger btn-sm" onclick="revokeSession('${s.id}')">Thu hồi</button></td>
+                </tr>
+              `).join("") || `<tr><td colspan="5" style="color:var(--muted)">Không có phiên nào đang hoạt động.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+    window.revokeSession = async (id) => {
+      try {
+        await api(`/admin/sessions/${id}`, { method: "DELETE" });
+        showToast("Đã thu hồi phiên đăng nhập");
+        loadTab("sessions");
+      } catch (e) { showToast(e.message); }
+    };
+
+    async function renderTariffs(root) {
+      const t = await api("/admin/tariffs");
+      root.innerHTML = `
+        <div class="card" style="max-width:720px">
+          <p style="margin-top:0;color:var(--muted)">Nguồn hiện tại: <span class="badge ${t.source === 'database' ? 'badge-info' : 'badge-muted'}">${t.source === 'database' ? 'Database (tùy chỉnh)' : 'Mặc định hệ thống'}</span></p>
+          <form id="tariff-form">
+            <div class="grid-2" style="margin-bottom:14px">
+              <div class="field">
+                <label>Số quyết định</label>
+                <input id="tf-decision" value="${esc(t.decision)}" required />
+              </div>
+              <div class="field">
+                <label>Ngày hiệu lực</label>
+                <input id="tf-date" type="date" value="${esc(t.effective_from)}" required />
+              </div>
+            </div>
+            <table>
+              <thead><tr><th>Bậc</th><th>Ngưỡng trên (kWh tích lũy, để trống ở bậc cuối)</th><th>Đơn giá (VNĐ/kWh)</th></tr></thead>
+              <tbody id="tf-tiers">
+                ${t.tiers.map((tier, idx) => `
+                  <tr>
+                    <td>Bậc ${idx + 1}</td>
+                    <td><input type="number" class="tf-upper" value="${tier.upper ?? ''}" placeholder="Không giới hạn" min="1" /></td>
+                    <td><input type="number" class="tf-rate" value="${tier.rate_vnd}" required min="0" /></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+            <div style="margin-top:16px; display:flex; gap:10px; align-items:center">
+              <button class="btn" type="submit">Lưu biểu giá mới</button>
+              <span style="font-size:13px;color:var(--muted)">Áp dụng ngay cho API tính tiền điện 5 bậc.</span>
+            </div>
+          </form>
+        </div>
+      `;
+      $("#tariff-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try {
+          const uppers = [...document.querySelectorAll(".tf-upper")].map((el) => el.value.trim() ? Number(el.value) : null);
+          const rates = [...document.querySelectorAll(".tf-rate")].map((el) => Number(el.value));
+          const tiers = uppers.map((upper, i) => ({ upper, rate_vnd: rates[i] }));
+          await api("/admin/tariffs", {
+            method: "PUT",
+            body: JSON.stringify({
+              decision: $("#tf-decision").value.trim(),
+              effective_from: $("#tf-date").value,
+              tiers,
+            }),
+          });
+          showToast("Đã cập nhật biểu giá điện");
+          loadTab("tariffs");
+        } catch (err) { showToast(err.message); }
+      });
+    }
+
+    async function renderDevices(root) {
+      const rows = await api("/admin/devices?limit=100");
+      root.innerHTML = `
+        <div class="card" style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Tên thiết bị</th><th>Loại</th><th>Phòng</th><th>Công suất (W)</th><th>Nguồn</th><th>Trạng thái</th><th>Chủ sở hữu</th></tr></thead>
+            <tbody>
+              ${rows.map(d => `
+                <tr>
+                  <td><strong>${esc(d.name)}</strong></td>
+                  <td>${esc(d.category)}</td>
+                  <td>${esc(d.room)}</td>
+                  <td>${fmtNum(d.watts)} W</td>
+                  <td><span class="badge ${d.power_source === 'ocr_confirmed' ? 'badge-info' : 'badge-muted'}">${esc(d.power_source)}</span></td>
+                  <td><span class="badge ${d.archived ? 'badge-warn' : 'badge-ok'}">${d.archived ? 'Đã lưu trữ' : 'Hoạt động'}</span></td>
+                  <td style="color:var(--muted)">${esc(d.owner_email)}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="7" style="color:var(--muted)">Chưa có thiết bị nào.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function renderBills(root) {
+      const rows = await api("/admin/bills?limit=100");
+      root.innerHTML = `
+        <div class="card" style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Kỳ hóa đơn</th><th>Hạn thanh toán</th><th>kWh</th><th>Số tiền (VNĐ)</th><th>Trạng thái</th><th>Tài khoản</th></tr></thead>
+            <tbody>
+              ${rows.map(b => `
+                <tr>
+                  <td class="mono">${esc(b.period)}</td>
+                  <td class="mono">${esc(b.due_on)}</td>
+                  <td>${fmtNum(b.kwh)}</td>
+                  <td><strong>${fmtNum(b.amount_vnd)} đ</strong></td>
+                  <td><span class="badge ${b.paid ? 'badge-ok' : (b.overdue ? 'badge-danger' : 'badge-warn')}">${b.paid ? 'Đã thanh toán' : (b.overdue ? 'Quá hạn' : 'Chưa thanh toán')}</span></td>
+                  <td style="color:var(--muted)">${esc(b.owner_email)}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="6" style="color:var(--muted)">Chưa có hóa đơn nào.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function renderAI(root) {
+      const d = await api("/admin/ai-status");
+      root.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-top:0">Mô hình nhận diện thiết bị (ONNX)</h3>
+            <p class="mono" style="color:var(--muted)">Classes: ${esc((d.appliance_model.classes || []).join(", "))}</p>
+            <p>Threshold: <strong>${esc(d.appliance_model.threshold)}</strong> · Margin: <strong>${esc(d.appliance_model.margin)}</strong></p>
+            <h4 style="margin-bottom:6px">Từ khóa OCR nhãn thiết bị</h4>
+            <ul style="margin:0;padding-left:18px;color:var(--muted);font-size:13px">
+              ${Object.entries(d.label_patterns).map(([k, v]) => `<li><strong>${esc(k)}</strong>: <span class="mono">${esc(v)}</span></li>`).join("")}
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-top:0">Dự báo phụ tải & Khuyến nghị</h3>
+            <p>Model dự báo: <span class="mono">${esc(d.forecast_model.name || "household-forecast-v1")}</span></p>
+            <p>Lookback: <strong>${esc(d.forecast_model.lookback_days)} ngày</strong></p>
+            <hr style="border:none;border-top:1px solid var(--border);margin:14px 0" />
+            <p>Rule khuyến nghị: <strong>${esc(d.recommendations.rule)}</strong> (tối thiểu ${d.recommendations.min_days} ngày, TB ≥ ${d.recommendations.min_avg_minutes} phút/ngày)</p>
+            <p>Tỷ lệ người dùng áp dụng: <strong>${d.recommendations.applied_count} / ${d.recommendations.total_actions}</strong> (${d.recommendations.adoption_rate_pct}%)</p>
+          </div>
+        </div>
+      `;
+    }
+
+    async function renderAudit(root) {
+      const rows = await api("/admin/audit-logs?limit=100");
+      root.innerHTML = `
+        <div class="card" style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Thời gian (UTC)</th><th>Admin</th><th>Hành động</th><th>Đối tượng</th><th>Chi tiết</th></tr></thead>
+            <tbody>
+              ${rows.map(l => `
+                <tr>
+                  <td class="mono">${esc(l.created_at)}</td>
+                  <td>${esc(l.admin_email)}</td>
+                  <td><span class="badge badge-info">${esc(l.action)}</span></td>
+                  <td class="mono">${esc(l.target_type)}:${esc(l.target_id || "—")}</td>
+                  <td style="color:var(--muted)">${esc(l.detail || "—")}</td>
+                </tr>
+              `).join("") || `<tr><td colspan="5" style="color:var(--muted)">Chưa có nhật ký thao tác nào.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Auto-restore session if token exists
+    (async () => {
+      if (!token) return;
+      try {
+        await api("/admin/overview");
+        currentAdmin = await api("/auth/me");
+        enterApp();
+      } catch {
+        signOutLocal();
+      }
+    })();
+  </script>
+</body>
+</html>

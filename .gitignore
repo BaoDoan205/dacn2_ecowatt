@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+backend/training/.packages/
+backend/training/data/
+backend/training/work/
+
+dist/

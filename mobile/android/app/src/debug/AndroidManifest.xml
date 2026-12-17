@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- HTTP cho debug được cấu hình trong
+         src/debug/res/xml/network_security_config.xml. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+</manifest>

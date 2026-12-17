@@ -1,0 +1,251 @@
+{
+  "method": "household_ridge_v1",
+  "lookback_days": 28,
+  "households": {
+    "wpuq_train_2019": [
+      "SFH12",
+      "SFH16",
+      "SFH18",
+      "SFH19",
+      "SFH21",
+      "SFH22",
+      "SFH23",
+      "SFH3",
+      "SFH31",
+      "SFH32",
+      "SFH38",
+      "SFH39",
+      "SFH4",
+      "SFH5",
+      "SFH9"
+    ],
+    "wpuq_validation_first_half_2020": [
+      "SFH20",
+      "SFH27",
+      "SFH30",
+      "SFH34",
+      "SFH7"
+    ],
+    "wpuq_test_second_half_2020": [
+      "SFH10",
+      "SFH14",
+      "SFH28",
+      "SFH29",
+      "SFH36"
+    ]
+  },
+  "retained_days": {
+    "wpuq_train": {
+      "SFH9": 365,
+      "SFH16": 365,
+      "SFH5": 365,
+      "SFH4": 365,
+      "SFH21": 365,
+      "SFH3": 365,
+      "SFH12": 365,
+      "SFH38": 365,
+      "SFH22": 365,
+      "SFH39": 365,
+      "SFH19": 365,
+      "SFH23": 365,
+      "SFH32": 365,
+      "SFH31": 332,
+      "SFH18": 365
+    },
+    "wpuq_validation": {
+      "SFH20": 366,
+      "SFH34": 366,
+      "SFH30": 366,
+      "SFH27": 366,
+      "SFH7": 366
+    },
+    "wpuq_test": {
+      "SFH10": 329,
+      "SFH28": 366,
+      "SFH29": 366,
+      "SFH14": 366,
+      "SFH36": 366
+    },
+    "uci": {
+      "sceaux": 1358
+    },
+    "opsd": {
+      "DE_KN_residential2_grid_import": 651,
+      "DE_KN_residential5_grid_import": 1078
+    }
+  },
+  "horizons": {
+    "7": {
+      "enabled": true,
+      "training_windows": 4889,
+      "validation_windows": 735,
+      "model": {
+        "intercept": -0.022790021994281595,
+        "weights": [
+          0.07324905586028357,
+          0.1223042792482127,
+          0.10119485011618318,
+          0.2563334655549908,
+          0.2068173962307774,
+          0.04356967027395056,
+          0.3779593072211798,
+          0.031294702965183975,
+          0.05866078417741389,
+          0.006682203890413702,
+          -0.5612745858640706,
+          -0.043814016704123666
+        ],
+        "blend": 0.5
+      },
+      "validation": {
+        "alpha": 1,
+        "baseline": {
+          "daily_mae_kwh": 1.0967682999912207,
+          "daily_rmse_kwh": 1.5717332987896813,
+          "period_mae_kwh": 4.159885332313233,
+          "period_rmse_kwh": 6.376484797513229
+        },
+        "candidate": {
+          "daily_mae_kwh": 1.067119762475719,
+          "daily_rmse_kwh": 1.531857398087205,
+          "period_mae_kwh": 3.9750327662285585,
+          "period_rmse_kwh": 6.190317841988497
+        }
+      },
+      "wpuq_test": {
+        "households": 5,
+        "windows": 848,
+        "baseline": {
+          "daily_mae_kwh": 1.629142239521465,
+          "daily_rmse_kwh": 2.2748722388428924,
+          "period_mae_kwh": 7.125822999275761,
+          "period_rmse_kwh": 10.956897689831427
+        },
+        "candidate": {
+          "daily_mae_kwh": 1.5395534617822157,
+          "daily_rmse_kwh": 2.1333841581800908,
+          "period_mae_kwh": 6.3720720443109835,
+          "period_rmse_kwh": 9.468410540396226
+        }
+      },
+      "uci": {
+        "households": 1,
+        "windows": 937,
+        "baseline": {
+          "daily_mae_kwh": 5.918884148086841,
+          "daily_rmse_kwh": 8.175723933547825,
+          "period_mae_kwh": 26.53427686232657,
+          "period_rmse_kwh": 39.73592933526239
+        },
+        "candidate": {
+          "daily_mae_kwh": 5.581950786603954,
+          "daily_rmse_kwh": 7.575213522723613,
+          "period_mae_kwh": 24.847321295615654,
+          "period_rmse_kwh": 35.953263854159836
+        }
+      },
+      "opsd": {
+        "households": 2,
+        "windows": 1607,
+        "baseline": {
+          "daily_mae_kwh": 1.7420233735062165,
+          "daily_rmse_kwh": 2.2665745182262604,
+          "period_mae_kwh": 7.748170192906028,
+          "period_rmse_kwh": 10.588519021023682
+        },
+        "candidate": {
+          "daily_mae_kwh": 1.676040449403949,
+          "daily_rmse_kwh": 2.1705990081930566,
+          "period_mae_kwh": 7.2473125919226815,
+          "period_rmse_kwh": 9.805416471036711
+        }
+      }
+    },
+    "30": {
+      "enabled": false,
+      "training_windows": 4521,
+      "validation_windows": 620,
+      "model": {
+        "intercept": 0.11469884259081908,
+        "weights": [
+          0.04668859062461429,
+          0.08329558694421191,
+          0.10424677695544907,
+          0.1680520547385828,
+          0.2718946839544537,
+          0.026784171896547047,
+          0.38405513669230873,
+          0.03098262813908423,
+          0.055617298022151304,
+          0.008801130750979083,
+          -0.03609795362555062,
+          -0.04871172302637967
+        ],
+        "blend": 0.75
+      },
+      "validation": {
+        "alpha": 1,
+        "baseline": {
+          "daily_mae_kwh": 1.2095332746401881,
+          "daily_rmse_kwh": 1.760404517801146,
+          "period_mae_kwh": 20.060048185206014,
+          "period_rmse_kwh": 31.269450580537274
+        },
+        "candidate": {
+          "daily_mae_kwh": 1.170789010918697,
+          "daily_rmse_kwh": 1.7288290057213667,
+          "period_mae_kwh": 18.87149787273922,
+          "period_rmse_kwh": 30.850040884491673
+        }
+      },
+      "wpuq_test": {
+        "households": 5,
+        "windows": 733,
+        "baseline": {
+          "daily_mae_kwh": 1.6288597015406177,
+          "daily_rmse_kwh": 2.2065119581638983,
+          "period_mae_kwh": 26.3361227952895,
+          "period_rmse_kwh": 37.582254677510925
+        },
+        "candidate": {
+          "daily_mae_kwh": 1.506738059333631,
+          "daily_rmse_kwh": 2.0425144960480126,
+          "period_mae_kwh": 20.992391606764446,
+          "period_rmse_kwh": 27.892531912009282
+        }
+      },
+      "uci": {
+        "households": 1,
+        "windows": 75,
+        "baseline": {
+          "daily_mae_kwh": 7.383193812768955,
+          "daily_rmse_kwh": 9.441529546496366,
+          "period_mae_kwh": 167.0946140317459,
+          "period_rmse_kwh": 202.90002445261416
+        },
+        "candidate": {
+          "daily_mae_kwh": 8.173332663648063,
+          "daily_rmse_kwh": 10.070797962087298,
+          "period_mae_kwh": 200.71761834113758,
+          "period_rmse_kwh": 235.61517205738542
+        }
+      },
+      "opsd": {
+        "households": 2,
+        "windows": 1463,
+        "baseline": {
+          "daily_mae_kwh": 1.9151264090963358,
+          "daily_rmse_kwh": 2.4623295882846334,
+          "period_mae_kwh": 32.99779943364907,
+          "period_rmse_kwh": 44.054845889720376
+        },
+        "candidate": {
+          "daily_mae_kwh": 1.8048981902218006,
+          "daily_rmse_kwh": 2.333979377701904,
+          "period_mae_kwh": 30.460054966023215,
+          "period_rmse_kwh": 38.5652021516957
+        }
+      }
+    }
+  }
+}

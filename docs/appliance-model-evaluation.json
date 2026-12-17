@@ -1,0 +1,138 @@
+{
+  "config": {
+    "method": "ecowatt-mobilenetv2-appliances-v1",
+    "classes": [
+      "fan",
+      "fridge",
+      "other",
+      "tv",
+      "washer"
+    ],
+    "threshold": 0.6,
+    "margin": 0.2
+  },
+  "counts": {
+    "train": {
+      "fan": 24,
+      "fridge": 26,
+      "tv": 32,
+      "washer": 31,
+      "other": 35
+    },
+    "validation": {
+      "fan": 12,
+      "fridge": 8,
+      "tv": 11,
+      "washer": 10,
+      "other": 11
+    },
+    "test": {
+      "fan": 13,
+      "fridge": 7,
+      "tv": 11,
+      "washer": 10,
+      "other": 9
+    }
+  },
+  "baseline": {
+    "balanced_accuracy": 0.7294305694305695,
+    "known_recall": 0.6617882117882119,
+    "precision_when_shown": 1.0,
+    "wrong_suggestions": 0,
+    "recall_by_class": {
+      "fan": 0.7692307692307693,
+      "fridge": 0.7142857142857143,
+      "other": 1.0,
+      "tv": 0.36363636363636365,
+      "washer": 0.8
+    },
+    "confusion_matrix": {
+      "fan": {
+        "fan": 10,
+        "fridge": 0,
+        "other": 3,
+        "tv": 0,
+        "washer": 0
+      },
+      "fridge": {
+        "fan": 0,
+        "fridge": 5,
+        "other": 2,
+        "tv": 0,
+        "washer": 0
+      },
+      "other": {
+        "fan": 0,
+        "fridge": 0,
+        "other": 9,
+        "tv": 0,
+        "washer": 0
+      },
+      "tv": {
+        "fan": 0,
+        "fridge": 0,
+        "other": 7,
+        "tv": 4,
+        "washer": 0
+      },
+      "washer": {
+        "fan": 0,
+        "fridge": 0,
+        "other": 2,
+        "tv": 0,
+        "washer": 8
+      }
+    }
+  },
+  "candidate": {
+    "balanced_accuracy": 0.9100699300699302,
+    "known_recall": 0.8875874125874126,
+    "precision_when_shown": 1.0,
+    "wrong_suggestions": 0,
+    "recall_by_class": {
+      "fan": 0.9230769230769231,
+      "fridge": 1.0,
+      "other": 1.0,
+      "tv": 0.7272727272727273,
+      "washer": 0.9
+    },
+    "confusion_matrix": {
+      "fan": {
+        "fan": 12,
+        "fridge": 0,
+        "other": 1,
+        "tv": 0,
+        "washer": 0
+      },
+      "fridge": {
+        "fan": 0,
+        "fridge": 7,
+        "other": 0,
+        "tv": 0,
+        "washer": 0
+      },
+      "other": {
+        "fan": 0,
+        "fridge": 0,
+        "other": 9,
+        "tv": 0,
+        "washer": 0
+      },
+      "tv": {
+        "fan": 0,
+        "fridge": 0,
+        "other": 3,
+        "tv": 8,
+        "washer": 0
+      },
+      "washer": {
+        "fan": 0,
+        "fridge": 0,
+        "other": 1,
+        "tv": 0,
+        "washer": 9
+      }
+    }
+  },
+  "integration_gate_passed": true
+}

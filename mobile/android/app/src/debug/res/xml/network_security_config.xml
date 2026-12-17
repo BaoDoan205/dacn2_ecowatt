@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Debug: cho phép HTTP tới mọi máy chủ phát triển (LAN, tunnel...).
+         File này ghi đè cấu hình chặt hơn ở src/main cho build debug. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
